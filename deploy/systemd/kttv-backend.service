@@ -1,0 +1,15 @@
+[Unit]
+Description=KTTV FastAPI backend
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/pc5773/projects/kttv_web
+ExecStart=/home/pc5773/miniforge3/bin/python3 -m uvicorn backend.main:app --host 127.0.0.1 --port 8001 --workers 1
+Restart=on-failure
+RestartSec=5
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=default.target

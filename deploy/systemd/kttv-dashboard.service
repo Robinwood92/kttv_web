@@ -1,0 +1,17 @@
+[Unit]
+Description=KTTV Streamlit dashboard
+After=network-online.target kttv-backend.service
+Wants=network-online.target
+Requires=kttv-backend.service
+
+[Service]
+Type=simple
+WorkingDirectory=/home/pc5773/projects/kttv_web
+ExecStart=/home/pc5773/miniforge3/bin/python3 -m streamlit run app/dashboard.py --server.address 127.0.0.1 --server.port 8501 --server.headless true
+Restart=on-failure
+RestartSec=5
+Environment=KTTV_API_BASE_URL=http://127.0.0.1:8001
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=default.target

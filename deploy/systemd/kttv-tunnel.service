@@ -1,0 +1,16 @@
+[Unit]
+Description=KTTV public HTTPS tunnel
+After=network-online.target kttv-dashboard.service
+Wants=network-online.target
+Requires=kttv-dashboard.service
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/ssh -T -o ExitOnForwardFailure=yes -o ServerAliveInterval=30 -o ServerAliveCountMax=3 -o StrictHostKeyChecking=accept-new -R 80:127.0.0.1:8501 nokey@localhost.run
+Restart=always
+RestartSec=10
+StandardOutput=append:/home/pc5773/projects/kttv_web/.runtime/tunnel.log
+StandardError=append:/home/pc5773/projects/kttv_web/.runtime/tunnel.log
+
+[Install]
+WantedBy=default.target
